@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <style>
+        .top-left {
+        position: fixed;
+        top: 15px;
+        left: 20px;
+        color: #0080FF;
+        font-size: 30px;
+        font-weight: bold;
+        -webkit-text-stroke: 1px black;
+        animation: blueEffect 6s ease-in-out infinite;
+        }
+        @keyframes blueEffect {
+        0% {
+        color: #e0e5e7;
+        }
+
+        50% {
+        color: #6d8cc9;
+        }
+
+        100% {
+        color: #0e2d37;
+        }
+        }
+        .cpu-card {
+    position: relative;
+    width: 300px;
+    padding: 20px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    color: white;
+    box-sizing: border-box;
+    }
+.cpu-name {
+    text-align: right;
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+.cpu-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+.cpu-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #38bdf8 0%,
+        #334155 0% 100%
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cpu-circle-inner {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: #1e293b;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cpu-circle-inner strong {
+    font-size: 32px;
+    color: white;
+}
+.cpu-temperature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+.cpu-temp-track {
+    width: 18px;
+    height: 125px;
+    background: #334155;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.cpu-temp-fill {
+    width: 100%;
+    height: 0%;
+    background: #38bdf8;
+    border-radius: 12px;
+    transition: height 0.5s, background-color 0.5s;
+}
+.cpu-temperature span {
+    font-size: 12px;
+    color: #94a3b8;
+}
+        .datetime-box {
+        position: fixed;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #1e293b;
+        color: #00BFFF;
+        padding: 12px 25px;
+        border: 2px solid #0080FF;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+        box-shadow: 0 0 12px rgba(0, 128, 255, 0.4);
+        z-index: 1000;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:linear-gradient(135deg,#09090F,#261044);
+            min-height:100vh;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .flex-container {
+        position: absolute;
+        top: 18%;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        }
+
+        .metric-box {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 150px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .metric-box:hover {
+            transform: scale(1.05);
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .ram-usage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        min-width: 90px;
+        }
+        .ram-track {
+        width: 90px;
+        height: 15px;
+        background: #334155;
+        border-radius: 10px;
+        overflow: hidden;
+        }
+        .ram-fill {
+        width: 0%;
+        height: 100%;
+        background: #38bdf8;
+        border-radius: 10px;
+        transition: width 0.5s, background-color 0.5s;
+        }
+        .ram-usage span {
+        font-size: 12px;
+        color: #94a3b8;
+        }
+        #ram-used {
+        font-size: 13px;
+        }
+        .cpu-circle-inner .ram-text {
+        font-size: 13px;
+        }
+        .disk-card {
+        position: absolute;
+        top:110%;
+        left:50%;
+        transform:translateX(-50%);
+
+        width: 940px;
+        max-width: 90%;
+        box-sizing: border-box;
+        padding: 25px;
+
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 15px;
+        color: white;
+        }
+        .disk-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        }
+        .disk-title {
+        text-align: left;
+        }
+.disk-title h3 {
+    margin: 0 0 5px;
+    color: #38bdf8;
+    font-size: 18px;
+}
+
+.disk-title span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.disk-percentage {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    }
+    .disk-percentage strong {
+    color: #38bdf8;
+    font-size: 28px;
+    }
+    .disk-percentage span {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+    .disk-progress {
+        width: 100%;
+        height: 20px;
+        background: #334155;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .disk-progress-fill {
+        width: 0%;
+        height: 100%;
+        background: #38bdf8;
+        border-radius: 12px;
+        transition: width 0.5s, background-color 0.5s;
+    }
+    .disk-details {
+        margin-top: 20px;
+    }
+    .disk-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+    .disk-row span {
+        color: #94a3b8;
+    }
+    .disk-row strong {
+        color: white;
+    }
+    .disk-row strong span {
+        color: white;
+    }
+    .disk-divider {
+        width: 100%;
+        height: 1px;
+        background: #334155;
+        margin: 15px 0;
+    }
+    </style>
+</head>
+
+<body>
+    <div class="top-left">
+    Welcome Back!
+    </div>
+
+    <div id="now-value" class="datetime-box">
+    {{ now }}
+    </div>
+<div class="flex-container">
+    <div class="cpu-card">
+
+    <div class="cpu-name">
+        CPU: {{ cpu_name }}
+    </div>
+
+    <div class="cpu-content">
+
+        <div class="cpu-circle" id="cpu-circle">
+            <div class="cpu-circle-inner">
+                <strong id="cpu-value">{{ cpu }}%</strong>
+            </div>
+        </div>
+
+        <div class="cpu-temperature">
+            <strong id="cputemp-value">{{ cpu_temp }}°C</strong>
+
+            <div class="cpu-temp-track">
+                <div class="cpu-temp-fill" id="cpu-temp-bar"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="cpu-card">
+
+    <div class="cpu-name">
+        GPU: <span id="gpuname-value">{{ gpu_name }}</span>
+    </div>
+
+    <div class="cpu-content">
+
+        <div class="cpu-circle" id="gpu-circle">
+            <div class="cpu-circle-inner">
+                <strong id="gpu_value">{{ gpu_value }}%</strong>
+            </div>
+        </div>
+
+        <div class="cpu-temperature">
+            <strong id="gpu-temp">{{ gpu_temp }}°C</strong>
+
+            <div class="cpu-temp-track">
+                <div class="cpu-temp-fill" id="gpu-temp-bar"></div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<div class="cpu-card">
+
+    <div class="cpu-name">
+        RAM MEMORY
+    </div>
+
+    <div class="cpu-content">
+        <div class="cpu-circle" id="ram-circle">
+            <div class="cpu-circle-inner">
+                <strong class ="ram-text">
+                <span id="ram-used">{{ ramUsed }}/</span>
+                /
+                <span id="total-ram">{{ ramTotal }}</span>GB
+                </strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="ram-usage">
+            <strong id="ram-percent">{{ramPercent}}%</strong>
+        
+            <div class="ram-track">
+            <div class="ram-fill" id="ram-bar"></div>
+        </div>
+
+        <span>USAGE</span>
+    </div>
+
+</div>
+<div class="disk-card">
+    <div class="disk-header">
+        <div class="disk-title">
+            <h3>DISK</h3>
+            <span>Local Disk C:</span>
+        </div>
+        <div class="disk-percentage">
+            <strong id="disk-percent">{{diskpercent}}%</strong>
+            <span>USED</span>
+        </div>
+    </div>
+    <div class="disk-progress">
+        <div class="disk-progress-fill" id="disk-bar"></div>
+    </div>
+    <div class="disk-details">
+
+        <div class=""disk-row>
+            <span>Used Space</span>
+            <strong>
+                <span id="disk-used">{{useddisk}}</span> GigaBytes
+            </strong>
+        </div>
+        <div class="disk-row">
+            <span>Free Space</span>
+            <strong><span id="disk-free">{{freedisk}}</span> GigaBytes
+            </strong>
+        </div>
+        <div class="disk-divider"></div>
+
+        <div class="disk-row">
+            <span>Total Capacity</span>
+            <strong><span id="disk-total">{{totaldisk}}</span> GigaBytes
+            </strong>
+        </div>
+    </div>
+</div>
+</div>
+    <script>
+        function getTempColor(temp) {
+            if (temp < 50) {
+               return "#38bdf8"; // Γαλάζιο
+            }
+            else if (temp < 80) {
+               return "#FFA500"; // Πορτοκαλί
+            }
+            else {
+                return "#FF0000"; // Κόκκινο
+                }
+            }
+        function refreshData() {
+            fetch('/api/data')
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('cpu-value').textContent  = data.cpu + '%';
+                    document.getElementById('now-value').textContent =data.now;
+                    document.getElementById('cputemp-value').textContent = data.cpu_temp;
+                    document.getElementById('gpu-temp').textContent=data.gpu_temp;
+                    document.getElementById('gpu_value').textContent=data.gpu_value + '%';
+                    
+
+                    document.getElementById("cpu-circle").style.background =`conic-gradient(${data.cpu_col} 0% ${data.cpu}%,#334155 ${data.cpu}% 100%)`;
+                    document.getElementById("gpu-circle").style.background =`conic-gradient(${data.gpu_col} 0% ${data.gpu_value}%,#334155 ${data.gpu_value}% 100%)`;
+                    const cputemp = Number(data.cpu_temp);
+                    const gpuTemp = Number(data.gpu_temp);
+                    let gpuTempColor=getTempColor(gpuTemp);
+                    let tempColor=getTempColor(cputemp);
+
+                    const usage = Math.max(0, Math.min(100, Number(data.cpu)));
+                    document.getElementById("cpu-circle").style.background =`conic-gradient(${data.cpu_col} 0% ${usage}%,#334155 ${usage}% 100%)`;
+                    document.getElementById("cpu-value").textContent =usage.toFixed(1) + "%";
+                    const tempBar = document.getElementById("cpu-temp-bar");
+                    tempBar.style.height = `${Math.max(0, Math.min(100, cputemp))}%`;
+                    tempBar.style.backgroundColor = tempColor;
+                    document.getElementById("cputemp-value").textContent =cputemp.toFixed(1) + "°C";
+                    document.getElementById("cputemp-value").style.color = tempColor;
+
+                    document.getElementById("gpu-temp-bar").style.height =`${Math.max(0, Math.min(100, gpuTemp))}%`;
+                    document.getElementById("gpu-temp-bar").style.backgroundColor = gpuTempColor;
+                    document.getElementById("gpu-temp").textContent =gpuTemp.toFixed(1) + "°C";
+                    document.getElementById("gpu-temp").style.color =gpuTempColor;
+
+                    const ramPercent=Number(data.memorypercentage);
+                    const ramUsed=Number(data.usedmemory);
+                    const ramTotal=Number(data.totalmemory);
+                    const ramUsage=Math.max(0, Math.min(100, Number(data.memorypercentage)));
+                    document.getElementById("ram-circle").style.background=`conic-gradient(${data.ram_col} 0% ${ramUsage}%,#334155 ${ramUsage}% 100%)`;
+                    document.getElementById("ram-used").textContent =ramUsed.toFixed(2);
+                    document.getElementById("ram-bar").style.width=ramUsage + "%";
+                    document.getElementById("ram-bar").style.backgroundColor =data.ram_col;
+                    document.getElementById("ram-percent").textContent =ramUsage.toFixed(1) + "%";
+                    document.getElementById("ram-percent").style.color=data.ram_col;
+                    document.getElementById("total-ram").textContent=ramTotal;
+
+                    const diskUsage = Number(data.diskpercentage);
+                    const usagedisk=Math.max(0,Math.min(100,diskUsage));
+                    document.getElementById("disk-percent").textContent =usagedisk.toFixed(1) + "%";
+                    document.getElementById("disk-percent").style.color=data.disk_col;
+                    document.getElementById("disk-bar").style.width =usagedisk + "%";
+                    document.getElementById("disk-bar").style.backgroundColor =data.disk_col;
+                    document.getElementById("disk-used").textContent=Number(data.useddisk).toFixed(2);
+                    document.getElementById("disk-free").textContent=Number(data.freedisk).toFixed(2);
+                    document.getElementById("disk-total").textContent=Number(data.totaldisk).toFixed(2);
+                })
+        };
+
+        refreshData();
+        setInterval(refreshData, 1000);
+    </script>
+</body>
+</html>
