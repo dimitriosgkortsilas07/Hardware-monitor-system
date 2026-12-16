@@ -44,4 +44,25 @@ Hardware-monitor-system/
 ├── InfraMonitor.spec
 ├── README.md
 └── temperaturemonitor.py
-```
+
+## Instalation and Setup
+
+1. Clone the repository
+git clone https://github.com/dimitriosgkortsilas07/Hardware-monitor-system.git
+
+2. Navigate to the project directory
+cd Hardware-monitor-system
+
+3. Create a virtual environment
+python -m venv venv
+
+4. Activate the virtual environment
+Windows:
+venv\Scripts\activate
+
+5. Install dependencies
+python -m pip install -r requirements.txt
+
+6. Run application
+Sidenote:If you want the temp of the cpu to be displayed run VSC as administrator because LibreHardwareMonitor cant take this kind of metrics because of Windows
+python desktop.py
