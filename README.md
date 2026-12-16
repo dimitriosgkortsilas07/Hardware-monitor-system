@@ -63,6 +63,8 @@ venv\Scripts\activate
 5. Install dependencies
 python -m pip install -r requirements.txt
 
-6. Run application
-Sidenote:If you want the temp of the cpu to be displayed run VSC as administrator because LibreHardwareMonitor cant take this kind of metrics because of Windows
+6. Note!
+If you want the temp of the cpu to be displayed run VSC as administrator because LibreHardwareMonitor cant take this kind of metrics because of Windows
+
+7. Run application
 python desktop.py
