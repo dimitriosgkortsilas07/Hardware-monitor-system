@@ -1,0 +1,5 @@
+Flask
+psutil
+pythonnet
+PySide6
+PySide6-WebEngine
